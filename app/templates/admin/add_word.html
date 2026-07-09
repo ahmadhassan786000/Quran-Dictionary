@@ -1,0 +1,102 @@
+{% extends "/common/base.html" %}
+
+{% block content %}
+<div class="relative flex h-auto min-h-screen w-full flex-col">
+  <div class="flex flex-col lg:flex-row h-full grow">
+    <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-700">
+    <button id="open-sidebar" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <h1 class="text-lg font-bold text-gray-900 dark:text-white">Edit Word</h1>
+    <div class="w-8"></div> <!-- Spacer for centering -->
+  </header>
+    {% include '/common/menue_bar.html' %}
+
+    <main class="flex-1 p-8">
+      <div class="layout-content-container flex flex-col max-w-4xl mx-auto">
+        
+        <!-- Page Header -->
+        <header class="flex flex-wrap justify-between items-center gap-4 pb-6 border-b border-[#D3D3D3] dark:border-gray-700">
+          <div>
+            <h1 class="text-3xl lg:text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+              Add New Word
+            </h1>
+          </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="mt-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+              <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Total Words</p>
+              <p class="text-gray-900 dark:text-white text-2xl font-bold">{{ total_words }}</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+              <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Total Synonyms</p>
+              <p class="text-gray-900 dark:text-white text-2xl font-bold">{{ total_synonyms }}</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Add Word Section -->
+        <section class="mt-8">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Add New Word</h2>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin_dashboard_bp.Add') }}" class="p-6 space-y-6">
+              <!-- English Word -->
+              <div>
+                <label for="word" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">English Word</label>
+                <input type="text" id="word" name="word" placeholder="Enter English word..."
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white" required />
+              </div>
+
+              <!-- Synonyms -->
+              <div>
+                <label for="synonym" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Synonyms</label>
+                <textarea id="synonym" name="synonym" rows="4"
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white resize-vertical"
+                  placeholder="Enter each synonym on a new line..."></textarea>
+              </div>
+
+              <!-- Flash Messages -->
+              {% include 'common/flash_messages.html' %}
+
+              <!-- Add Word Button -->
+              <div class="flex justify-end">
+                <button type="submit"
+                  class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium transition-colors">
+                  Add Word
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+
+function resetForm() {
+  document.querySelector('input[name="edited_word"]').value = "{{ word_found.word if word_found else '' }}";
+  document.querySelector('textarea[name="synonyms"]').value = `{% if word_found and word_found.synonyms %}{{ word_found.synonyms|join('\n') }}{% endif %}`;
+}
+
+// Auto-resize textarea
+document.addEventListener('DOMContentLoaded', function() {
+  const textarea = document.querySelector('textarea[name="synonyms"]');
+  if (textarea) {
+    textarea.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = (this.scrollHeight) + 'px';
+    });
+    // Trigger initial resize
+    textarea.dispatchEvent(new Event('input'));
+  }
+});
+</script>
+</div>
+{% endblock %}

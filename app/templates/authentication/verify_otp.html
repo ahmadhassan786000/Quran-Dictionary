@@ -1,0 +1,148 @@
+{% extends "/common/base.html" %}
+{% block content %}
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-blue-900 min-h-screen">
+<div class="min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-md w-full space-y-8">
+
+    <!-- Header Section -->
+    <div class="text-center">
+      <div class="mx-auto w-20 h-20 bg-gradient-to-r from-green-600 to-blue-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+        <span class="material-symbols-outlined text-white text-3xl">verified</span>
+      </div>
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white">
+        Verify Your Account
+      </h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+        Enter the 4-digit code sent to your email
+      </p>
+    </div>
+
+    <!-- OTP Verification Card -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-100 dark:border-gray-700">
+      <form method="POST" action="/verify-otp" class="space-y-6">
+
+        <!-- OTP Input -->
+        <div class="space-y-2">
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-green-600">pin</span>
+            OTP Code
+          </label>
+          <input
+            type="text"
+            name="otp"
+            required
+            maxlength="4"
+            pattern="[0-9]{4}"
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 text-center text-2xl font-mono tracking-widest"
+            placeholder="0000"
+          >
+          <p class="text-xs text-gray-500 dark:text-gray-400 text-center">
+            Code expires in <span id="countdown">60</span> seconds
+          </p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% include 'common/flash_messages.html' %}
+
+        <!-- Verify Button -->
+        <button
+          type="submit"
+          id="verifyBtn"
+          class="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 shadow-lg flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined text-base">check_circle</span>
+          Verify Account
+        </button>
+
+      </form>
+
+      <!-- Resend OTP -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Didn't receive the code?
+          <a href="{{ url_for('auth_bp.resend_otp') }}" class="font-semibold text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 transition-colors duration-200">
+            Resend OTP
+          </a>
+        </p>
+      </div>
+
+      <!-- Back to Signup -->
+      <div class="mt-4 text-center">
+        <a href="{{ url_for('auth_bp.signup') }}" class="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200">
+          ← Back to Sign Up
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, transform, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* OTP input styling */
+input[type="text"][name="otp"] {
+  letter-spacing: 0.5rem;
+}
+
+input[type="text"][name="otp"]:focus {
+  letter-spacing: 0.75rem;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const countdownElement = document.getElementById('countdown');
+  const verifyBtn = document.getElementById('verifyBtn');
+  let timeLeft = 60;
+
+  const countdown = setInterval(function() {
+    timeLeft--;
+    countdownElement.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(countdown);
+      countdownElement.textContent = '0';
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = 'OTP Expired';
+      verifyBtn.classList.remove('from-green-600', 'to-blue-600', 'hover:from-green-700', 'hover:to-blue-700');
+      verifyBtn.classList.add('bg-gray-400', 'cursor-not-allowed');
+    }
+  }, 1000);
+});
+</script>
+
+</body>
+{% endblock %}

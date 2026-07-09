@@ -1,0 +1,162 @@
+{% extends "/common/base.html" %}
+{% block content %}
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-blue-900 min-h-screen">
+<div class="min-h-screen flex items-center justify-center p-4">
+  <div class="max-w-md w-full space-y-8">
+    
+    <!-- Header Section -->
+    <div class="text-center">
+      <div class="mx-auto w-20 h-20 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
+        <span class="material-symbols-outlined text-white text-3xl">book</span>
+      </div>
+      <h2 class="text-3xl font-bold text-gray-900 dark:text-white">
+        Create Account
+      </h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+        Join Quran Dictionary to explore Arabic words and their meanings
+      </p>
+    </div>
+
+    <!-- Signup Card -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-100 dark:border-gray-700">
+      <form method="POST" action="/signup" class="space-y-6">
+        
+        <!-- Username Field -->
+        <div class="space-y-2">
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-blue-600">person</span>
+            Username
+          </label>
+          <input 
+            type="text" 
+            name="username" 
+            required
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+            placeholder="Enter your username"
+          >
+        </div>
+
+        <!-- Email Field -->
+        <div class="space-y-2">
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-blue-600">mail</span>
+            Email Address
+          </label>
+          <input 
+            type="email" 
+            name="email" 
+            required
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+            placeholder="Enter your email"
+          >
+        </div>
+
+        <!-- Password Field -->
+        <div class="space-y-2">
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-blue-600">lock</span>
+            Password
+          </label>
+          <input
+            type="password"
+            name="password"
+            required
+            minlength="8"
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+            placeholder="Create a password (min 8 characters)"
+          >
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="space-y-2">
+          <label class="text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2">
+            <span class="material-symbols-outlined text-base text-blue-600">lock_reset</span>
+            Confirm Password
+          </label>
+          <input 
+            type="password" 
+            name="confirm_password" 
+            required
+            class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+            placeholder="Confirm your password"
+          >
+        </div>
+
+        <!-- Flash Messages -->
+        {% include 'common/flash_messages.html' %}
+
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-200 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-lg flex items-center justify-center gap-2"
+        >
+          <span class="material-symbols-outlined text-base">person_add</span>
+          Create Account
+        </button>
+
+        <!-- Terms and Conditions -->
+        <p class="text-xs text-center text-gray-500 dark:text-gray-400">
+          By creating an account, you agree to our 
+          <a href="#" class="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium">Terms of Service</a> 
+          and 
+          <a href="#" class="text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 font-medium">Privacy Policy</a>
+        </p>
+
+      </form>
+
+      <!-- Login Link -->
+      <div class="mt-6 text-center">
+        <p class="text-sm text-gray-600 dark:text-gray-400">
+          Already have an account?
+          <a href="/login" class="font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors duration-200 flex items-center justify-center gap-1 mt-2">
+            <span class="material-symbols-outlined text-base">login</span>
+            Sign in here
+          </a>
+        </p>
+      </div>
+    </div>
+
+   
+
+  </div>
+</div>
+
+<style>
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, transform, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+</style>
+
+</body>
+{% endblock %}

@@ -1,0 +1,244 @@
+{% extends "/common/base.html" %}
+
+{% block content %}
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-700">
+    <button id="open-sidebar" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <h1 class="text-lg font-bold text-gray-900 dark:text-white">Take Quiz</h1>
+    <div class="w-8"></div> <!-- Spacer for centering -->
+  </header>
+
+  <div class="flex flex-col lg:flex-row h-full grow">
+
+    {% include '/common/menue_bar.html' %}
+
+    <main class="flex-1 p-4 lg:p-6 lg:p-8">
+      <div class="layout-content-container flex flex-col max-w-full flex-1">
+
+        <!-- Page Header -->
+        <header class="flex flex-wrap justify-between items-center gap-4 pb-6 border-b border-[#D3D3D3] dark:border-gray-700">
+          <div>
+            <h1 class="text-3xl lg:text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+              Take Quiz
+            </h1>
+            <p class="text-gray-600 dark:text-gray-400 mt-2">Test your knowledge of Arabic words</p>
+          </div>
+        </header>
+
+        <!-- Quiz Categories -->
+        <section class="mt-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+
+            <!-- Quiz in Arabic Meaning -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">language</span>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 dark:text-white">Find Arabic Meaning of Word</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">Find Arabic meaning of English Word</p>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+                  <span>Questions: 5</span>
+                  <span>Time: 2 min</span>
+                </div>
+                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div class="bg-blue-500 h-2 rounded-full" style="width: 75%"></div>
+                </div>
+              </div>
+
+              <a href="{{ url_for('user_dashboard_bp.quiz_arabic') }}" class="w-full bg-blue-500 hover:bg-blue-600 text-white rounded-lg py-3 px-4 font-medium transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">play_arrow</span>
+                Start Quiz
+              </a>
+            </div>
+
+            <!-- Synonyms Quiz -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center">
+                  <span class="material-symbols-outlined text-purple-600 dark:text-purple-400">sync_alt</span>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 dark:text-white">Synonyms Quiz</h3>
+                  <p class="text-sm text-gray-600 dark:text-gray-400">Find synonyms for Arabic words</p>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
+                  <span>Questions: 5</span>
+                  <span>Time: 2 min</span>
+                </div>
+                <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div class="bg-purple-500 h-2 rounded-full" style="width: 60%"></div>
+                </div>
+              </div>
+
+              <a href="{{ url_for('user_dashboard_bp.quiz_synonyms') }}" class="w-full bg-purple-500 hover:bg-purple-600 text-white rounded-lg py-3 px-4 font-medium transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">play_arrow</span>
+                Start Quiz
+              </a>
+            </div>
+
+
+
+          </div>
+        </section>
+
+        <!-- Quiz Instructions -->
+        <section class="mt-8 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">help</span>
+            How to Take a Quiz
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="text-center p-4">
+              <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">timer</span>
+              </div>
+              <h4 class="font-semibold text-gray-800 dark:text-gray-100">Timed</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Each quiz has a time limit</p>
+            </div>
+
+            <div class="text-center p-4">
+              <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                <span class="material-symbols-outlined text-green-600 dark:text-green-400">check_circle</span>
+              </div>
+              <h4 class="font-semibold text-gray-800 dark:text-gray-100">Multiple Choice</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Choose the correct answer</p>
+            </div>
+
+            <div class="text-center p-4">
+              <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                <span class="material-symbols-outlined text-purple-600 dark:text-purple-400">grade</span>
+              </div>
+              <h4 class="font-semibold text-gray-800 dark:text-gray-100">Instant Results</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">See your score immediately</p>
+            </div>
+
+            <div class="text-center p-4">
+              <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                <span class="material-symbols-outlined text-orange-600 dark:text-orange-400">replay</span>
+              </div>
+              <h4 class="font-semibold text-gray-800 dark:text-gray-100">Retake Anytime</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Practice as much as you want</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Last Quiz Result -->
+        {% if recent_quizzes %}
+        <section class="mt-8">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100 flex items-center gap-2">
+            <span class="material-symbols-outlined text-orange-500">history</span>
+            {% if user_id %}Recent Quiz Results{% else %}Last Quiz Results{% endif %}
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-gray-50 dark:bg-gray-700">
+                  <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Quiz Type</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Score</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Percentage</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Skipped</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Date</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                  {% set quiz_list = recent_quizzes if user_id else recent_quizzes|reverse %}
+                  {% for quiz in quiz_list %}
+                  <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                      {{ quiz.quiz_type }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                      {{ quiz.score }}/{{ quiz.total_questions }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                      <span class="px-2 py-1 rounded-full text-xs font-medium
+                        {% if quiz.percentage >= 80 %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200
+                        {% elif quiz.percentage >= 60 %}bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200
+                        {% else %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200{% endif %}">
+                        {{ "%.1f"|format(quiz.percentage) }}%
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                      {{ quiz.skipped }}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                      {% if user_id %}
+                        {{ quiz.completed_at.strftime('%Y-%m-%d %H:%M') }}
+                      {% else %}
+                        {{ quiz.completed_at }}
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        {% else %}
+        <section class="mt-8">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100 flex items-center gap-2">
+            <span class="material-symbols-outlined text-orange-500">history</span>
+            Last Quiz Result
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+            <div class="text-center py-8">
+              <div class="w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-gray-400 text-3xl">quiz</span>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Quiz Results Yet</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-4">Take your first quiz to see your results here!</p>
+              <a href="#quiz-categories" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium transition-colors">
+                <span class="material-symbols-outlined">play_arrow</span>
+                Start Your First Quiz
+              </a>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+
+        <!-- Quiz Statistics -->
+        {% if quiz_stats.total_quizzes > 0 %}
+        <section class="mt-8">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100 flex items-center gap-2">
+            <span class="material-symbols-outlined text-purple-500">analytics</span>
+            Quiz Statistics
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-2xl p-6 shadow-lg text-center">
+              <div class="text-4xl font-bold mb-2">{{ quiz_stats.total_quizzes }}</div>
+              <div class="text-blue-100">Quizzes Taken</div>
+            </div>
+
+            <div class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-2xl p-6 shadow-lg text-center">
+              <div class="text-4xl font-bold mb-2">{{ "%.1f"|format(quiz_stats.average_score) }}%</div>
+              <div class="text-green-100">Average Score</div>
+            </div>
+
+            <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-2xl p-6 shadow-lg text-center">
+              <div class="text-4xl font-bold mb-2">{{ "%.1f"|format(quiz_stats.best_score) }}%</div>
+              <div class="text-purple-100">Best Score</div>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+
+      </div>
+    </main>
+
+  </div>
+</div>
+{% endblock %}

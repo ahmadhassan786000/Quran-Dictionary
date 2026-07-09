@@ -1,0 +1,228 @@
+{% extends "/common/base.html" %}
+
+{% block content %}
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-700">
+    <button id="open-sidebar" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <h1 class="text-lg font-bold text-gray-900 dark:text-white">About App</h1>
+    <div class="w-8"></div> <!-- Spacer for centering -->
+  </header>
+
+  <div class="flex flex-col lg:flex-row h-full grow">
+
+    {% include '/common/menue_bar.html' %}
+
+    <main class="flex-1 p-4 lg:p-6 lg:p-8">
+      <div class="layout-content-container flex flex-col max-w-full flex-1">
+
+        <!-- Page Header -->
+        <header class="flex flex-wrap justify-between items-center gap-4 pb-6 border-b border-[#D3D3D3] dark:border-gray-700">
+          <div>
+            <h1 class="text-3xl lg:text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+              About Arabic Dictionary
+            </h1>
+            <p class="text-gray-600 dark:text-gray-400 mt-2">Learn more about our mission and features</p>
+          </div>
+        </header>
+
+        <!-- Mission Section -->
+        <section class="mt-8">
+          <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-2xl p-8 shadow-lg">
+            <div class="max-w-4xl mx-auto text-center">
+              <h2 class="text-3xl font-bold mb-4">Our Mission</h2>
+              <p class="text-xl text-blue-100 leading-relaxed">
+                To make Arabic language learning accessible, engaging, and comprehensive through technology.
+                We bridge the gap between traditional Arabic learning and modern digital education.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Features Overview -->
+        <section class="mt-8">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100 flex items-center gap-2">
+            <span class="material-symbols-outlined text-green-500">stars</span>
+            What Makes Us Special
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">search</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Advanced Search</h3>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Powerful search functionality that helps you find Arabic words quickly and efficiently.
+                    Search by word, meaning, or Quranic references.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-green-600 dark:text-green-400">link</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Comprehensive Synonyms</h3>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Each word comes with multiple synonyms and related terms, helping you understand
+                    the full range of meanings and usage.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-purple-600 dark:text-purple-400">auto_stories</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Quranic Context</h3>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Every word is linked to its Quranic references, providing authentic context
+                    and understanding of classical Arabic usage.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-orange-600 dark:text-orange-400">quiz</span>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Interactive Quizzes</h3>
+                  <p class="text-gray-600 dark:text-gray-400">
+                    Test your knowledge with engaging quizzes covering synonyms, verses,
+                    and translations to reinforce your learning.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Learning Journey -->
+        <section class="mt-8">
+          <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100 flex items-center gap-2">
+            <span class="material-symbols-outlined text-blue-500">timeline</span>
+            Your Learning Journey
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-2xl">explore</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Discover</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                  Browse through our extensive collection of Arabic words and explore their meanings.
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-2xl">school</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Learn</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                  Study synonyms, understand Quranic context, and build your Arabic vocabulary.
+                </p>
+              </div>
+
+              <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-2xl">grade</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Master</h3>
+                <p class="text-gray-600 dark:text-gray-400">
+                  Take quizzes to test your knowledge and track your progress over time.
+                </p>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-2xl p-6 shadow-lg text-center">
+            <div class="text-3xl font-bold mb-2">1000+</div>
+            <div class="text-blue-100">Arabic Words</div>
+          </div>
+
+          <div class="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-2xl p-6 shadow-lg text-center">
+            <div class="text-3xl font-bold mb-2">5000+</div>
+            <div class="text-green-100">Synonyms</div>
+          </div>
+
+          <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-2xl p-6 shadow-lg text-center">
+            <div class="text-3xl font-bold mb-2">2000+</div>
+            <div class="text-purple-100">Quranic References</div>
+          </div>
+
+          <div class="bg-gradient-to-br from-orange-500 to-orange-600 text-white rounded-2xl p-6 shadow-lg text-center">
+            <div class="text-3xl font-bold mb-2">∞</div>
+            <div class="text-orange-100">Learning Possibilities</div>
+          </div>
+        </section>
+
+        <!-- Contact/Support -->
+        <section class="mt-8 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+          <div class="text-center">
+            <h3 class="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4">Need Help?</h3>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">
+              Have questions about the app or suggestions for improvement? We'd love to hear from you!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <button class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">email</span>
+                Contact Support
+              </button>
+              <button class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">bug_report</span>
+                Report Issue
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="mt-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
+            <span class="material-symbols-outlined text-blue-500">contact_mail</span>
+            Contact Us
+          </h3>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-gray-500">email</span>
+              <span class="text-gray-700 dark:text-gray-300">support@arabicwords.com</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-gray-500">phone</span>
+              <span class="text-gray-700 dark:text-gray-300">+1 (555) 123-4567</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-gray-500">location_on</span>
+              <span class="text-gray-700 dark:text-gray-300">123 Arabic Street, Language City</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+</div>
+{% endblock %}

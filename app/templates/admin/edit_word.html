@@ -1,0 +1,178 @@
+{% extends "/common/base.html" %}
+{% block content %}
+
+<body class="bg-background-light dark:bg-background-dark font-display text-[#333333] dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-700">
+    <button id="open-sidebar" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <h1 class="text-lg font-bold text-gray-900 dark:text-white">Edit Word</h1>
+    <div class="w-8"></div> <!-- Spacer for centering -->
+  </header>
+
+  <div class="flex flex-col lg:flex-row h-full grow">
+
+    {% include '/common/menue_bar.html' %}
+
+    <main class="flex-1 p-4 lg:p-6 lg:p-8 overflow-x-hidden">
+      <div class="flex flex-col gap-6">
+        
+        <!-- Page Header -->
+        <div class="flex justify-between items-center">
+          <p class="text-gray-900 dark:text-white text-4xl font-black tracking-[-0.033em]">
+            Edit Words & Synonyms
+          </p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% include 'common/flash_messages.html' %}
+
+        <!-- Search Section -->
+        <div class="bg-white dark:bg-gray-800/50 rounded-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Search Word</h3>
+          <form method="POST" action="{{ url_for('admin_dashboard_bp.search_word') }}" class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-end">
+            <div class="flex-1">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Enter Word to Edit</label>
+              <div class="flex rounded-lg shadow-sm">
+                <div class="text-gray-500 dark:text-gray-400 flex bg-gray-100 dark:bg-gray-700 items-center justify-center pl-4 rounded-l-lg border border-r-0 border-gray-300 dark:border-gray-600">
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  type="text"
+                  name="searchWord"
+                  class="flex-1 min-w-0 rounded-r-lg border border-l-0 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Enter English word..."
+                  value="{{ search_word or '' }}"
+                  required
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 min-h-[44px] sm:min-h-0"
+            >
+              <span class="material-symbols-outlined text-base">search</span>
+              Search Word
+            </button>
+          </form>
+        </div>
+
+        <!-- Edit Form (Shown when word is found) -->
+        {% if word_found %}
+        <div class="bg-white dark:bg-gray-800/50 rounded-xl p-6 border border-blue-200 dark:border-blue-800">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="material-symbols-outlined text-blue-600 text-2xl">edit</span>
+            <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Edit Word & Synonyms</h3>
+          </div>
+
+          <form method="POST" action="{{ url_for('admin_dashboard_bp.update_word') }}" class="space-y-6">
+            <input type="hidden" name="word_id" value="{{ word_found.id }}">
+            
+            <!-- Current Word Display -->
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+              <h4 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Current Word</h4>
+              <p class="text-2xl font-bold text-blue-600 dark:text-blue-400 ">{{ word_found.word }}</p>
+            </div>
+
+            <!-- Edit Word Section -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Edit Word
+              </label>
+              <input 
+                type="text" 
+                name="edited_word" 
+                class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                value="{{ word_found.word }}"
+                required
+              />
+            </div>
+
+            <!-- Synonyms Section -->
+            <div>
+              <div class="flex justify-between items-center mb-3">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                  Synonyms
+                  <span class="text-xs text-gray-500">(One per line)</span>
+                </label>
+                <span class="text-xs text-gray-500">{{ word_found.synonyms|length if word_found.synonyms else 0 }} synonyms</span>
+              </div>
+              
+              <textarea 
+                name="synonyms" 
+                rows="6"
+                class="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-vertical"
+                placeholder="Enter each synonym on a new line..."
+              >{% if word_found.synonyms %}{{ word_found.synonyms|join('\n') }}{% endif %}</textarea>
+              
+
+            </div>
+
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+              <button
+                type="submit"
+                class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 min-h-[44px]"
+              >
+                <span class="material-symbols-outlined text-base">save</span>
+                Save Changes
+              </button>
+              <button
+                type="button"
+                onclick="resetForm()"
+                class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 min-h-[44px]"
+              >
+                <span class="material-symbols-outlined text-base">refresh</span>
+                Reset
+              </button>
+              <a
+                href="{{ url_for('admin_dashboard_bp.Edit') }}?cancelled=true"
+                class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 min-h-[44px]"
+              >
+                <span class="material-symbols-outlined text-base">cancel</span>
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+        {% endif %}
+
+
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script>
+
+function resetForm() {
+  document.querySelector('input[name="edited_word"]').value = "{{ word_found.word if word_found else '' }}";
+  document.querySelector('textarea[name="synonyms"]').value = `{% if word_found and word_found.synonyms %}{{ word_found.synonyms|join('\n') }}{% endif %}`;
+}
+
+// Auto-resize textarea
+document.addEventListener('DOMContentLoaded', function() {
+  const textarea = document.querySelector('textarea[name="synonyms"]');
+  if (textarea) {
+    textarea.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = (this.scrollHeight) + 'px';
+    });
+    // Trigger initial resize
+    textarea.dispatchEvent(new Event('input'));
+  }
+});
+</script>
+
+<style>
+.font-arabic {
+  font-family: 'Traditional Arabic', 'Scheherazade New', 'Lateef', serif;
+}
+</style>
+
+</body>
+{% endblock %}

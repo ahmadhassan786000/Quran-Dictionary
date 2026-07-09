@@ -1,0 +1,290 @@
+{% extends "/common/base.html" %}
+
+{% block content %}
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-700">
+    <button id="open-sidebar" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <h1 class="text-lg font-bold text-gray-900 dark:text-white">Arabic Meaning Quiz</h1>
+    <div class="w-8"></div> <!-- Spacer for centering -->
+  </header>
+
+  <div class="flex flex-col lg:flex-row h-full grow">
+
+    {% include '/common/menue_bar.html' %}
+
+    <main class="flex-1 p-4 lg:p-6 lg:p-8">
+      <div class="layout-content-container flex flex-col max-w-full flex-1">
+
+        <!-- Page Header -->
+        <header class="flex flex-wrap justify-between items-center gap-4 pb-6 border-b border-[#D3D3D3] dark:border-gray-700">
+          <div>
+            <h1 class="text-3xl lg:text-4xl font-black tracking-tight text-gray-900 dark:text-white">
+              Arabic Meaning Quiz
+            </h1>
+            <p class="text-gray-600 dark:text-gray-400 mt-2">Find the Arabic meaning of English words</p>
+          </div>
+          <div class="text-right">
+            <div id="timer" class="text-2xl font-bold text-blue-600 dark:text-blue-400">02:00</div>
+            <p class="text-xs text-gray-400 dark:text-gray-500">Time remaining</p>
+          </div>
+        </header>
+
+        <!-- Quiz Progress -->
+        <section class="mt-6">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 shadow-sm">
+              <span class="font-bold text-center text-gray-500 dark:text-gray-400" id="progress">Question 1 of 5</span>
+          </div>
+        </section>
+
+        <!-- Quiz Question -->
+        <section class="mt-6">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm">
+            <div class="text-center mb-8">
+              <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4" id="question-word">Loading...</h2>
+              <p class="text-lg text-gray-600 dark:text-gray-400">What is the Arabic meaning of this word?</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="options">
+              <!-- Options will be populated by JavaScript -->
+            </div>
+
+            <div class="mt-8 text-center flex gap-4 justify-center">
+              <button id="skip-btn" class="px-8 py-3 bg-gray-500 hover:bg-gray-600 text-white rounded-lg font-medium transition-colors">
+                Skip Question
+              </button>
+              <button id="next-btn" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium transition-colors hidden">
+                Next Question
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quiz Results (Hidden initially) -->
+        <section id="results-section" class="mt-6 hidden">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-8 shadow-sm text-center">
+            <div class="w-20 h-20 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-6">
+              <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-4xl">check_circle</span>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4">Quiz Complete!</h2>
+            <div class="text-6xl font-black text-blue-600 dark:text-blue-400 mb-4" id="final-score">0/5</div>
+            <p class="text-lg text-gray-600 dark:text-gray-400 mb-4" id="score-message">Great job!</p>
+            <p class="text-sm text-gray-500 dark:text-gray-500 mb-8" id="skipped-info">Questions skipped: 0</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="{{ url_for('user_dashboard_bp.quiz_arabic') }}" class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">replay</span>
+                Take Again
+              </a>
+              <a href="{{ url_for('user_dashboard_bp.take_quiz') }}" class="px-6 py-3 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Quizzes
+              </a>
+              <a href="{{ url_for('user_dashboard_bp.dashboard') }}" class="px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">home</span>
+                Dashboard
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+</div>
+
+<script>
+let currentQuestion = 0;
+let score = 0;
+let skipped = 0;
+let timeLeft = 120; // 2 minutes
+let timerInterval;
+let questions = [];
+
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      showResults();
+    }
+  }, 1000);
+}
+
+function loadQuestion() {
+  if (currentQuestion >= questions.length) {
+    showResults();
+    return;
+  }
+
+  const question = questions[currentQuestion];
+  document.getElementById('question-word').textContent = question.word;
+  document.getElementById('progress').textContent = `Question ${currentQuestion + 1} of ${5}`;
+
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = '';
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.className = 'p-4 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors text-left';
+    button.textContent = option;
+    button.onclick = () => selectAnswer(index, question.correctIndex);
+    optionsDiv.appendChild(button);
+  });
+
+  document.getElementById('next-btn').classList.add('hidden');
+}
+
+function selectAnswer(selectedIndex, correctIndex) {
+  const options = document.getElementById('options').children;
+
+  // Disable all buttons
+  for (let button of options) {
+    button.onclick = null;
+    button.classList.add('cursor-not-allowed', 'opacity-50');
+  }
+
+  // Highlight correct and selected answers
+  if (selectedIndex === correctIndex) {
+    options[selectedIndex].classList.add('bg-green-100', 'border-green-500', 'dark:bg-green-900/20');
+    score++;
+  } else {
+    options[selectedIndex].classList.add('bg-red-100', 'border-red-500', 'dark:bg-red-900/20');
+    options[correctIndex].classList.add('bg-green-100', 'border-green-500', 'dark:bg-green-900/20');
+  }
+
+  // Store user answer for detailed results
+  questions[currentQuestion].user_answer = options[selectedIndex].textContent;
+
+  // Show next button
+  document.getElementById('next-btn').classList.remove('hidden');
+}
+
+function skipQuestion() {
+  // Mark as skipped (no score change)
+  skipped++;
+  currentQuestion++;
+  if (currentQuestion < 5) {
+    loadQuestionFromAPI(currentQuestion + 1);
+  } else {
+    showResults();
+  }
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < 5) {
+    loadQuestionFromAPI(currentQuestion + 1);
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  clearInterval(timerInterval);
+  document.querySelector('main').classList.add('hidden');
+  document.getElementById('results-section').classList.remove('hidden');
+
+  document.getElementById('final-score').textContent = `${score}/${questions.length}`;
+
+  let message = '';
+  const percentage = (score / questions.length) * 100;
+  if (percentage >= 90) message = 'Excellent! You have outstanding knowledge!';
+  else if (percentage >= 80) message = 'Great job! You did very well!';
+  else if (percentage >= 70) message = 'Good work! Keep practicing!';
+  else if (percentage >= 60) message = 'Not bad! Try again to improve!';
+  else message = 'Keep studying! You can do better!';
+
+  document.getElementById('score-message').textContent = message;
+  document.getElementById('skipped-info').textContent = `Questions skipped: ${skipped}`;
+
+  // Submit quiz results to server
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = '/submit-quiz-arabic';
+
+  const scoreField = document.createElement('input');
+  scoreField.type = 'hidden';
+  scoreField.name = 'score';
+  scoreField.value = score;
+  form.appendChild(scoreField);
+
+  const totalField = document.createElement('input');
+  totalField.type = 'hidden';
+  totalField.name = 'total_questions';
+  totalField.value = questions.length;
+  form.appendChild(totalField);
+
+  const skippedField = document.createElement('input');
+  skippedField.type = 'hidden';
+  skippedField.name = 'skipped';
+  skippedField.value = skipped;
+  form.appendChild(skippedField);
+
+  // Add detailed results
+  const detailedResults = questions.map((q, index) => ({
+    question: q.word,
+    user_answer: q.user_answer || 'Skipped',
+    correct_answer: q.options[q.correctIndex],
+    is_correct: q.user_answer === q.options[q.correctIndex]
+  }));
+
+  const resultsField = document.createElement('input');
+  resultsField.type = 'hidden';
+  resultsField.name = 'detailed_results';
+  resultsField.value = JSON.stringify(detailedResults);
+  form.appendChild(resultsField);
+
+  document.body.appendChild(form);
+  form.submit();
+}
+
+// Initialize quiz
+document.addEventListener('DOMContentLoaded', function() {
+  // Load first question from API
+  loadQuestionFromAPI(1);
+  startTimer();
+
+  document.getElementById('next-btn').onclick = nextQuestion;
+  document.getElementById('skip-btn').onclick = skipQuestion;
+});
+
+async function loadQuestionFromAPI(questionNumber) {
+  try {
+    const response = await fetch(`/api/quiz/arabic/question/${questionNumber}`);
+    const data = await response.json();
+
+    if (data.error) {
+      console.error('Error loading question:', data.error);
+      return;
+    }
+
+    // Set current question data
+    questions[currentQuestion] = {
+      word: data.word,
+      options: data.options,
+      correctIndex: data.correct_index
+    };
+
+    loadQuestion();
+  } catch (error) {
+    console.error('Error fetching question:', error);
+  }
+}
+</script>
+{% endblock %}

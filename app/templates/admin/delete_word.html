@@ -1,0 +1,156 @@
+{% extends "/common/base.html" %}
+
+{% block content %}
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+  <div class="flex flex-col lg:flex-row h-full grow">
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between p-4 bg-white dark:bg-background-dark border-b border-gray-200 dark:border-gray-700">
+    <button id="open-sidebar" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <h1 class="text-lg font-bold text-gray-900 dark:text-white">Edit Word</h1>
+    <div class="w-8"></div> <!-- Spacer for centering -->
+  </header>
+    {% include '/common/menue_bar.html' %}
+
+    <main class="flex-1 p-8 overflow-x-hidden">
+      <div class="flex flex-col gap-6">
+        
+        <!-- Page Header -->
+        <div class="flex justify-between items-center">
+          <p class="text-gray-900 dark:text-white text-4xl font-black tracking-[-0.033em]">
+            Delete Word
+          </p>
+        </div>
+
+        <!-- Flash Messages -->
+        {% include 'common/flash_messages.html' %}
+
+        <!-- Search Section -->
+        <div class="bg-white dark:bg-gray-800/50 rounded-xl p-6">
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Search Word</h3>
+          <form method="POST" action="{{ url_for('admin_dashboard_bp.Delete') }}" class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-end">
+            <div class="flex-1">
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Enter Word to Delete</label>
+              <div class="flex rounded-lg shadow-sm">
+                <div class="text-gray-500 dark:text-gray-400 flex bg-gray-100 dark:bg-gray-700 items-center justify-center pl-4 rounded-l-lg border border-r-0 border-gray-300 dark:border-gray-600">
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input
+                  type="text"
+                  name="searchWord"
+                  class="flex-1 min-w-0 rounded-r-lg border border-l-0 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  placeholder="Enter English word..."
+                  value="{{ search_word or '' }}"
+                  required
+                  {% if show_confirmation %}readonly{% endif %}
+                />
+              </div>
+            </div>
+            {% if not show_confirmation %}
+            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center min-h-[44px] sm:min-h-0">
+              Search Word
+            </button>
+            {% endif %}
+          </form>
+        </div>
+
+        <!-- Confirmation Section -->
+        {% if show_confirmation and word_found %}
+        <div class="bg-white dark:bg-gray-800/50 rounded-xl p-6 border border-red-200 dark:border-red-800">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="material-symbols-outlined text-red-600 text-2xl">warning</span>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">Confirm Deletion</h3>
+          </div>
+          
+          <div class="mb-6">
+            <p class="text-gray-700 dark:text-gray-300 mb-4">
+              Are you sure you want to permanently delete the word 
+              <span class="font-bold text-red-600 text-lg">"{{ word_found.word }}"</span>?
+            </p>
+            
+            <!-- Word Details -->
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4 mb-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">Word:</p>
+                  <p class="text-gray-900 dark:text-white font-medium">{{ word_found.word }}</p>
+                </div>
+                <div>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">Synonyms Count:</p>
+                  <p class="text-gray-900 dark:text-white font-medium">
+                    {{ word_found.synonyms|length if word_found.synonyms else 0 }}
+                  </p>
+                </div>
+                {% if word_found.synonyms %}
+                <div class="md:col-span-2">
+                  <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">Synonyms:</p>
+                  <div class="flex flex-wrap gap-2">
+                    {% for synonym in word_found.synonyms %}
+                    <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-sm">
+                      {{ synonym }}
+                    </span>
+                    {% endfor %}
+                  </div>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <p class="text-red-600 dark:text-red-400 font-medium text-sm">
+              ⚠️ This action cannot be undone. All synonyms and translations will be permanently deleted.
+            </p>
+          </div>
+
+          <!-- Confirmation Buttons -->
+          <form method="POST" action="{{ url_for('admin_dashboard_bp.Delete') }}" class="flex flex-col sm:flex-row gap-3">
+            <input type="hidden" name="searchWord" value="{{ search_word }}">
+            <button
+              type="submit"
+              name="confirm_delete"
+              value="yes"
+              class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 min-h-[44px]"
+            >
+              <span class="material-symbols-outlined text-base">delete</span>
+              Yes, Delete Permanently
+            </button>
+            <button
+              type="submit"
+              name="confirm_delete"
+              value="no"
+              class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2 min-h-[44px]"
+            >
+              <span class="material-symbols-outlined text-base">cancel</span>
+              Cancel
+            </button>
+          </form>
+        </div>
+        {% endif %}
+
+        <!-- Word Details Display (if found but not confirming) -->
+        {% if word_found and not show_confirmation %}
+        <div class="bg-white dark:bg-gray-800/50 rounded-xl p-6">
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Word Found</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Word:</p>
+              <p class="text-gray-900 dark:text-white font-medium text-lg">{{ word_found.word }}</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Synonyms Count:</p>
+              <p class="text-gray-900 dark:text-white font-medium">{{ word_found.synonyms|length if word_found.synonyms else 0 }}</p>
+            </div>
+          </div>
+          <p class="mt-4 text-gray-600 dark:text-gray-400">
+            Click "Search Word" again to proceed with deletion.
+          </p>
+        </div>
+        {% endif %}
+
+
+      </div>
+    </main>
+
+  </div>
+</div>
+{% endblock %}
